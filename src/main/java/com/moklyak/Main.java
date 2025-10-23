@@ -25,6 +25,12 @@ public class Main {
         writeData(triangleTwoSidesRad, System.out);
         writeData(triangleOneSideDegree, System.out);
         writeData(triangleOneSideRad, System.out);
+
+        try {
+            Triangle.createFromThreeSides(BigDecimal.valueOf(1), BigDecimal.valueOf(1), BigDecimal.valueOf(5));
+        } catch (IllegalArgumentException exception){
+            System.out.println("yep, last one is illegal");
+        }
     }
 
     private static void writeData(Figure2D figure, OutputStream outputStream) throws IOException {
