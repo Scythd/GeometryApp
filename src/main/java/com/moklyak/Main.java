@@ -31,6 +31,14 @@ public class Main {
         } catch (IllegalArgumentException exception){
             System.out.println("yep, last one is illegal");
         }
+
+        System.out.printf("Circle sector of 90 degree is %s\n", GeometryUtils.getSectorDegreeAngle(circle, BigDecimal.valueOf(90)).toString());
+        System.out.printf("Circle sector of PI/2 rads is %s\n", GeometryUtils.getSectorRadAngle(circle, Figure2D.PI.divide(BigDecimal.valueOf(2), Figure2D.MATH_CONTEXT)).toString());
+        GeometryUtils.TriangleAngles angles = GeometryUtils.getAnglesForTriangle(triangleOneSideRad);
+        System.out.print("Triangle angles in rads from created of 1 rad, 1 rad ans side (so third should be around 1.14) \n");
+        System.out.printf("Triangle angles actual %s, %s, %s\n", angles.getRadAngleA(), angles.getRadAngleB(), angles.getRadAngleC());
+        System.out.printf("Rectangle diagonal is %s\n", GeometryUtils.getRactangleDiagonal(rectangle));
+
     }
 
     private static void writeData(Figure2D figure, OutputStream outputStream) throws IOException {
