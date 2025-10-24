@@ -1,6 +1,7 @@
 package com.moklyak;
 
 import com.moklyak.figures2d.*;
+import com.moklyak.figures3d.*;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -18,13 +19,13 @@ public class Main {
         Triangle triangleOneSideDegree = Triangle.createFromDegreeAnglesAndSide(BigDecimal.valueOf(57.2958), BigDecimal.valueOf(57.2958), BigDecimal.valueOf(5));
         Triangle triangleOneSideRad = Triangle.createFromRadAnglesAndSide(BigDecimal.ONE, BigDecimal.ONE, BigDecimal.valueOf(5));
 
-        writeData(circle, System.out);
-        writeData(rectangle, System.out);
-        writeData(triangleAllSides, System.out);
-        writeData(triangleTwoSidesDegree, System.out);
-        writeData(triangleTwoSidesRad, System.out);
-        writeData(triangleOneSideDegree, System.out);
-        writeData(triangleOneSideRad, System.out);
+        writeData2d(circle, System.out);
+        writeData2d(rectangle, System.out);
+        writeData2d(triangleAllSides, System.out);
+        writeData2d(triangleTwoSidesDegree, System.out);
+        writeData2d(triangleTwoSidesRad, System.out);
+        writeData2d(triangleOneSideDegree, System.out);
+        writeData2d(triangleOneSideRad, System.out);
 
         try {
             Triangle.createFromThreeSides(BigDecimal.valueOf(1), BigDecimal.valueOf(1), BigDecimal.valueOf(5));
@@ -41,9 +42,17 @@ public class Main {
 
         System.out.printf("Circle arc of 90 degree is %s\n", GeometryUtils.getArcDegreeAngle(circle, BigDecimal.valueOf(90)).toString());
         System.out.printf("Circle arc of PI/2 rads is %s\n", GeometryUtils.getArcRadAngle(circle, Figure2D.PI.divide(BigDecimal.valueOf(2), Figure2D.MATH_CONTEXT)).toString());
+
+
+        Sphere sphere = Sphere.createFromRadius(BigDecimal.valueOf(3));
+        Pyramid pyramid = Pyramid.createFromHeightAndBase(BigDecimal.valueOf(5), rectangle);
+        Cube cube = Cube.createFromSide(BigDecimal.valueOf(3));
+        writeData3d(sphere, System.out);
+        writeData3d(pyramid, System.out);
+        writeData3d(cube, System.out);
     }
 
-    private static void writeData(Figure2D figure, OutputStream outputStream) throws IOException {
+    private static void writeData2d(Figure2D figure, OutputStream outputStream) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("Figure is ")
                 .append(figure.toString())
@@ -51,6 +60,17 @@ public class Main {
                 .append(figure.getPerimeter())
                 .append("; it's square is ")
                 .append(figure.getSquare())
+                .append(".\n");
+        outputStream.write(sb.toString().getBytes(StandardCharsets.UTF_8));
+        outputStream.flush();
+    }
+
+    private static void writeData3d(Figure3D figure, OutputStream outputStream) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Figure is ")
+                .append(figure.toString())
+                .append("; it's volume is ")
+                .append(figure.getVolume())
                 .append(".\n");
         outputStream.write(sb.toString().getBytes(StandardCharsets.UTF_8));
         outputStream.flush();
