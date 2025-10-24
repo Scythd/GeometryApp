@@ -50,6 +50,9 @@ public class Main {
         writeData3d(sphere, System.out);
         writeData3d(pyramid, System.out);
         writeData3d(cube, System.out);
+
+        Cuboid cuboid = Cuboid.createFromSides(BigDecimal.valueOf(3), BigDecimal.valueOf(4), BigDecimal.valueOf(5));
+        writeData3d(cuboid, System.out);
     }
 
     private static void writeData2d(Figure2D figure, OutputStream outputStream) throws IOException {
