@@ -39,6 +39,8 @@ public class Main {
         System.out.printf("Triangle angles actual %s, %s, %s\n", angles.getRadAngleA(), angles.getRadAngleB(), angles.getRadAngleC());
         System.out.printf("Rectangle diagonal is %s\n", GeometryUtils.getRactangleDiagonal(rectangle));
 
+        System.out.printf("Circle arc of 90 degree is %s\n", GeometryUtils.getArcDegreeAngle(circle, BigDecimal.valueOf(90)).toString());
+        System.out.printf("Circle arc of PI/2 rads is %s\n", GeometryUtils.getArcRadAngle(circle, Figure2D.PI.divide(BigDecimal.valueOf(2), Figure2D.MATH_CONTEXT)).toString());
     }
 
     private static void writeData(Figure2D figure, OutputStream outputStream) throws IOException {
